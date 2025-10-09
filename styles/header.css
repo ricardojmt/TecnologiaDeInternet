@@ -1,0 +1,47 @@
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: #000;
+}
+
+/* --- Estilos del header --- */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Izquierda: logo + menú / Derecha: login */
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 40px;
+}
+
+/* Agrupa logo + menú */
+.left-section {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Espacio entre logo y menú */
+}
+
+/* Logo */
+.logo img {
+  height: 40px;
+}
+
+/* Menú */
+.boton.menu {
+  display: flex;
+  gap: 10px;
+}
+
+.boton.menu a {
+  text-decoration: none;
+  color: black;
+  background: #f5c7e0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.boton.menu a:hover {
+  background: #f18ec2;
+  color: white;
+}
