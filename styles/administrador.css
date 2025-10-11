@@ -1,0 +1,163 @@
+body {
+    background-color: #ffe6ff;
+    font-family: 'Inter', sans-serif;
+    color: #000;
+    margin: 0;
+    padding: 0;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 15px 40px;
+}
+
+.admin-header h1 {
+    color: #ff0080;
+    font-size: 1.5rem;
+}
+
+.admin-header .btn-volver {
+    background-color: #f5c7e0;
+    color: black;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.admin-header .btn-volver:hover {
+    background-color: #ff80d5;
+    color: white;
+}
+
+.admin-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    padding: 20px;
+    text-align: center;
+}
+
+.formulario-producto {
+    background-color: #fff;
+    border: 2px solid #f5b3ff;
+    border-radius: 15px;
+    width: 340px;
+    padding: 25px 30px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.formulario-producto:hover {
+    transform: scale(1.02);
+}
+
+.formulario-producto h2 {
+    color: #ff0080;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.campo label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #444;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.3s;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: #ff80d5;
+    outline: none;
+}
+
+.btn-agregar {
+    width: 100%;
+    background-color: #ffc1f0;
+    color: black;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-agregar:hover {
+    background-color: #ff80d5;
+    color: white;
+}
+
+.lista-productos {
+    margin-top: 50px;
+    max-width: 1100px;
+}
+
+.lista-productos h2 {
+    color: #ff0080;
+    margin-bottom: 20px;
+}
+
+#productos-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+    justify-items: center;
+}
+
+.producto {
+    background-color: #fff;
+    border: 2px solid #f5b3ff;
+    border-radius: 10px;
+    width: 220px;
+    text-align: center;
+    padding: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.producto:hover {
+    transform: scale(1.05);
+}
+
+.producto img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.producto h4 {
+    margin: 10px 0 5px 0;
+    font-size: 1rem;
+}
+
+.producto p {
+    color: #ff0080;
+    font-weight: bold;
+}

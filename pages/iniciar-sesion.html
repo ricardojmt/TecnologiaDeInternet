@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar sesion</title>
+    <title>Iniciar sesion / La Felicidad En Papel</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../styles/header.css">
     <link rel="stylesheet" href="../styles/footer.css">
-    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../styles/iniciar-sesion.css">
 </head>
 
 <body>
@@ -24,29 +24,46 @@
 
             <nav class="boton menu">
                 <a href="../index.html">Inicio</a>
-                <a href="#">Crea Tu Ancheta</a>
-                <a href="#">Anchetas De Colección</a>
-                <a href="#">Promociones</a>
-                <a href="#">Nosotros</a>
-                <a href="#">Ayuda / Contacto</a>
+                <a href="../pages/crea-tu-ancheta.html">Crea Tu Ancheta</a>
+                <a href="../pages/anchetas-de-coleccion.html">Anchetas De Colección</a>
+                <a href="../pages/quienes-somos.html">Nosotros</a>
+                <a href="../pages/ayuda-contacto.html">Ayuda / Contacto</a>
             </nav>
         </div>
 
-        <div class="left-section">
-            <div class="Logo">
-                <i class="fa-solid fa-circle-user fa-2x"></i>
-            </div>
-            <nav class="boton menu">
-                <a href="#">Iniciar Sesión</a>
-            </nav>
+        <div class="right-section">
+            <a href="../pages/iniciar-sesion.html">
+                <i class="fa-solid fa-circle-user"></i> Iniciar Sesión
+            </a>
+            <a href="../pages/carrito.html" class="carrito">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="carrito-count">0</span>
+            </a>
         </div>
     </header>
 
 
     <!-- SECCIÓN PRINCIPAL -->
-    <section class="main">
-        <div class="left">
-            <h1>Crea tu <br> Ancheta</h1>
+    <section class="login-container">
+        <div class="login-box">
+            <h2>Iniciar Sesión</h2>
+            <form>
+                <div class="input-group">
+                    <label for="email"><i class="fa-solid fa-envelope"></i> Correo electrónico</label>
+                    <input type="email" id="email" placeholder="ejemplo@correo.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password"><i class="fa-solid fa-lock"></i> Contraseña</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-login">Ingresar</button>
+
+                <p class="register-link">
+                    ¿No tienes cuenta? <a href="../pages/registro.html">Regístrate aquí</a>
+                </p>
+            </form>
         </div>
     </section>
 
@@ -59,7 +76,6 @@
                 <h4>Explora</h4>
                 <a href="../pages/crea-tu-ancheta.html">Crea tu ancheta</a>
                 <a href="../pages/anchetas-de-coleccion.html">Anchetas de colección</a>
-                <a href="../pages/promociones.hrml">Promociones</a>
             </div>
             <div>
                 <h4>Sobre Nosotros</h4>
@@ -70,7 +86,6 @@
             <div>
                 <h4>Mi Cuenta</h4>
                 <a href="../pages/mis-compras.html">Mis compras</a>
-                <a href="../pages/guia-de-regalos.html">Guía de regalos</a>
                 <a href="../pages/mis-direcciones.html">Mis direcciones</a>
             </div>
             <div>
@@ -82,12 +97,22 @@
 
             <!-- Redes sociales al lado -->
             <div class="social">
-                <a href="#"><i class="fa-brands fa-facebook"></i></a>
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.facebook.com/share/1T8eEYajK2/" target="_blank">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+                <a href="https://www.instagram.com/p.lafelicidadenpapel?igsh=MXZubTNub3l0ODR6ag==" target="_blank">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://youtube.com/@hlcmjklb?si=q9Fq4fU1cJo6OpVr" target="_blank">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a href="../pages/administrador.html">
+                    <i class="fa-solid fa-user-shield"></i>
+                </a>
             </div>
         </div>
     </footer>
+    <script src="../js/iniciar-sesion.js"></script>>
 
 </body>
 
