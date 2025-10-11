@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tecnología de Internet</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="../styles/header.css">
   <link rel="stylesheet" href="../styles/footer.css">
@@ -54,21 +55,33 @@
     </div>
     <div class="content-wrapper">
       <section class="categorias">
-      <button class="btn-categoria" data-categoria="dulces">🍬 Dulces</button>
-      <button class="btn-categoria" data-categoria="bebidas">🥤 Bebidas</button>
-      <button class="btn-categoria" data-categoria="detalles"> Detalles especiales</button>
-      <button class="btn-categoria" data-categoria="envolturas">🎁 Envolturas</button>
+        <button class="btn-categoria" data-categoria="dulces">
+          <i class="fa-solid fa-candy-cane"></i> Dulces
+        </button>
 
-      <div class="extras">
-        <label><input type="checkbox" id="mensaje"> Mensaje personalizado</label>
-        <label><input type="checkbox" id="sorpresa"> Sorpresa extra</label>
-        <div id="extras-inputs"></div>
-      </div>
-    </section>
+        <button class="btn-categoria" data-categoria="bebidas">
+          <i class="fa-solid fa-martini-glass-citrus"></i> Bebidas
+        </button>
+
+        <button class="btn-categoria" data-categoria="detalles">
+          <i class="fa-solid fa-gift"></i> Detalles especiales
+        </button>
+
+        <button class="btn-categoria" data-categoria="envolturas">
+          <i class="fa-solid fa-box-open"></i> Envolturas
+        </button>
+
+
+        <div class="extras">
+          <label><input type="checkbox" id="mensaje"> Mensaje personalizado</label>
+          <label><input type="checkbox" id="sorpresa"> Sorpresa extra</label>
+          <div id="extras-inputs"></div>
+        </div>
+      </section>
 
       <aside class="resumen">
-      <p>Total: $<span id="total">0</span></p>
       <ul id="lista-pedido"></ul>
+      <p><b>Total:  $</b><span id="total"><b>0</b></span></p>
       <button id="finalizar">Finalizar Pedido</button>
     </aside>
     </div>
