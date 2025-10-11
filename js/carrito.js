@@ -15,12 +15,13 @@ function mostrarCarrito() {
         const div = document.createElement('div');
         div.classList.add('carrito-item');
         div.innerHTML = `
-      <img src="${item.img}" alt="${item.nombre}">
-      <div>
-        <h3>${item.nombre}</h3>
-        <p class="precio">$${item.precio}</p>
-      </div>
-    <button class="btn-eliminar" onclick="eliminarProducto(${index})">Eliminar</button>    `;
+            ${item.img ? `<img src="${item.img}" alt="${item.nombre}">` : (item.icono || "")}
+            <div>
+                <h3>${item.nombre}</h3>
+                <p class="precio">${item.precio > 0 ? "$" + item.precio : "Sin costo"}</p>
+            </div>
+            <button class="btn-eliminar" onclick="eliminarProducto(${index})">Eliminar</button>
+            `;
         carritoContainer.appendChild(div);
 
         total += item.precio;

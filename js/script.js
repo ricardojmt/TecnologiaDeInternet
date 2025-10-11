@@ -40,9 +40,11 @@
   const extrasInputs = document.getElementById("extras-inputs");
   const mensajeCheckbox = document.getElementById("mensaje");
   const sorpresaCheckbox = document.getElementById("sorpresa");
+  
   //const AgregarExtra = document.getElementById("agregarExtra");
 
   let total = 0;
+
 
   // Mostrar productos de una categoría
   document.querySelectorAll(".btn-categoria").forEach((btn) => {
@@ -77,25 +79,26 @@
   });
 
   function agregarAlPedido(producto) {
-      // comprobación segura
-      if (!producto || !producto.nombre) {
-        console.warn("agregarAlPedido: producto inválido", producto);
-        return;
-      }
+    // Asume producto = { nombre, precio (number), imagen (ruta relativa) }
+    const li = document.createElement("li");
+    li.classList.add("item-pedido");
 
-      // crear li y atributos
-      const li = document.createElement("li");
-      li.classList.add("item-pedido");
-      li.dataset.precio = String(producto.precio || 0);
+    // Guardamos metadatos en data-attributes (útiles para pasar al carrito)
+    li.dataset.nombre = producto.nombre;
+    li.dataset.precio = producto.precio; // número
+    li.dataset.img = producto.imagen || "";
 
-      // crear elementos internos (sin innerHTML para evitar errores)
-      const spanNombre = document.createElement("span");
-      spanNombre.classList.add("nombre");
-      spanNombre.textContent = producto.nombre;
-
-      const spanPrecio = document.createElement("span");
-      spanPrecio.classList.add("precio");
-      spanPrecio.textContent = `$${(producto.precio || 0).toLocaleString()}`;
+    // Estructura más clara y separada (imagen | info | botón)
+    const imgSrc = encodeURI(producto.imagen || "");
+    li.innerHTML = `
+      <div class="item-left">
+        <img src="${imgSrc}" alt="${producto.nombre}" class="mini-img">
+      </div>
+      <div class="item-center">
+        <h4 class="nombre">${producto.nombre}</h4>
+        <p class="precio"> $${Number(producto.precio).toLocaleString()}</p>
+      </div>
+    `;
 
       const btnEliminar = document.createElement("button");
       btnEliminar.type = "button";
@@ -110,18 +113,14 @@
         li.remove();
       });
 
-      // montar li
-      li.appendChild(spanNombre);
-      li.appendChild(spanPrecio);
-      li.appendChild(btnEliminar);
 
-      // append al ul (esto ES NECESARIO)
-      listaPedido.appendChild(li);
+    listaPedido.appendChild(li);
+    li.appendChild(btnEliminar);
+    // Actualiza total (asegúrate que 'total' y 'totalHTML' existen en tu script)
+    total += Number(producto.precio || 0);
+    totalHTML.textContent = total.toLocaleString();
+  }
 
-      // actualizar total
-      total += Number(producto.precio || 0);
-      totalHTML.textContent = total.toLocaleString();
-  };
 
 
   function crearCampoConBoton(idCampo, placeholder, icono, textoLabel) {
@@ -225,31 +224,53 @@
       }
   });
 
-  /*AgregarExtra.addEventListener("click", () => {
+const finalizarBtn = document.getElementById("finalizar");
 
-    // Validar que al menos un extra esté seleccionado y tenga contenido
-    const extrasSeleccionados = [];
-    if (mensajeCheckbox.checked && mensaje.trim() !== "") {
-      extrasSeleccionados.push(`📝 Mensaje: ${mensaje}`);
-    }
-    if (sorpresaCheckbox.checked && sorpresa.trim() !== "") {
-      extrasSeleccionados.push(`🎁 Sorpresa: ${sorpresa}`);
-    }
+if (finalizarBtn) {
+  finalizarBtn.addEventListener("click", () => {
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
 
-    if (extrasSeleccionados.length === 0) {
-      alert("Selecciona y completa al menos un extra antes de agregarlo 😅");
-      return;
-    }
+    document.querySelectorAll("#lista-pedido li.item-pedido").forEach(li => {
+      const nombre = li.dataset.nombre || li.querySelector(".nombre")?.textContent || li.textContent;
+      const precio = Number(li.dataset.precio) || Number((li.querySelector(".precio")?.textContent || "").replace(/[^\d]/g, "")) || 0;
+      const img = li.dataset.img ? encodeURI(li.dataset.img) : "";
 
-    // Agregar los extras al resumen de pedido
-    extrasSeleccionados.forEach((extra) => {
-      const li = document.createElement("li");
-      li.textContent = extra;
-      listaPedido.appendChild(li);
+      carrito.push({ nombre: nombre.trim(), precio: precio, img: img });
     });
 
-    alert("Extras añadidos a tu ancheta");
-  });*/
+    document.querySelectorAll('input[type="checkbox"]:checked').forEach(check => {
+      const nombreExtra = check.nextSibling.textContent.trim();
+      let icono = "";
+
+      // Escoger ícono según el tipo de extra
+      if (nombreExtra.toLowerCase().includes("mensaje")) {
+        icono = '<i class="fa-solid fa-envelope"></i>';
+      } else if (nombreExtra.toLowerCase().includes("sorpresa")) {
+        icono = '<i class="fa-solid fa-gift"></i>';
+      } else {
+        icono = '<i class="fa-solid fa-star"></i>';
+      }
+
+    });
+
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+
+    // Actualizar contador del carrito
+    const carritoCount = document.getElementById("carrito-count");
+    if (carritoCount) carritoCount.textContent = carrito.length;
+
+    // Limpiar resumen
+    document.getElementById("lista-pedido").innerHTML = "";
+    total = 0;
+    document.getElementById("total").textContent = "0";
+
+    // Redirigir al carrito
+    //window.location.href = "../pages/carrito.html";
+  });
+}
+
+
+  
 
 
 

@@ -326,6 +326,14 @@ main {
   margin: 10px 0 0 0;
 }
 
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color:#fbfbfb;
+}
 
 /* Responsive: stack columns on small screens */
 @media (max-width: 800px) {
